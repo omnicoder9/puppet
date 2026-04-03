@@ -674,6 +674,7 @@ Version:
     expect(tripped.transaction_completed).to eq(report.transaction_completed)
     expect(tripped.environment).to eq(report.environment)
     expect(tripped.corrective_change).to eq(report.corrective_change)
+    expect(tripped.ca_server).to eq(report.ca_server)
 
     expect(logs_as_strings(tripped)).to eq(logs_as_strings(report))
     expect(metrics_as_hashes(tripped)).to eq(metrics_as_hashes(report))
@@ -745,6 +746,7 @@ Version:
     report.catalog_uuid = "some catalog uuid"
     report.cached_catalog_status = "not_used"
     report.server_used = "test:000"
+    report.ca_server = "ca.test.com"
     report.add_resource_status(status)
     report.transaction_completed = true
     report.finalize_report
@@ -763,6 +765,7 @@ Version:
     report.catalog_uuid = "some catalog uuid"
     report.cached_catalog_status = "not_used"
     report.server_used = "test:000"
+    report.ca_server = "ca.test.com"
     report.add_resource_status(status)
     report.transaction_completed = true
     report.finalize_report

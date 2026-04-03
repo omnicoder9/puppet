@@ -124,6 +124,11 @@
             "type": "string"
         },
 
+        "ca_server": {
+            "description": "The CA server used for certificate authority requests. Contains the hostname only, without port.",
+            "type": "string"
+        },
+
         "report_format": {
             "description": "The report format version documented by this schema",
             "type":        "integer",

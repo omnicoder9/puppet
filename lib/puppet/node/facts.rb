@@ -31,6 +31,8 @@ class Puppet::Node::Facts
     values["clientcert"] = Puppet.settings[:certname]
     values["clientversion"] = Puppet.version.to_s
     values["clientnoop"] = Puppet.settings[:noop]
+    ca = Puppet.settings[:ca_server]
+    values["ca_server"] = ca unless ca.nil? || ca.empty?
   end
 
   def initialize(name, values = {})

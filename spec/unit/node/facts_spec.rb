@@ -25,6 +25,18 @@ describe Puppet::Node::Facts, "when indirecting" do
       expect(@facts.values["clientnoop"]).to eq(Puppet.settings[:noop])
     end
 
+    it "adds the ca_server setting as 'ca_server'" do
+      Puppet.settings[:ca_server] = "ca.example.com"
+      @facts.add_local_facts
+      expect(@facts.values["ca_server"]).to eq("ca.example.com")
+    end
+
+    it "does not add 'ca_server' when the setting is empty" do
+      Puppet.settings[:ca_server] = ""
+      @facts.add_local_facts
+      expect(@facts.values).not_to include("ca_server")
+    end
+
     it "doesn't add the current environment" do
       @facts.add_local_facts
       expect(@facts.values).not_to include("environment")

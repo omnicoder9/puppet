@@ -1261,6 +1261,22 @@ describe Puppet::Configurer do
     end
   end
 
+  describe "when setting ca_server on the report" do
+    it "should set ca_server from the ca_server setting" do
+      Puppet.settings[:ca_server] = "ca.example.com"
+      options = {}
+      configurer.run(options)
+      expect(options[:report].ca_server).to eq("ca.example.com")
+    end
+
+    it "should not set ca_server when the setting is empty" do
+      Puppet.settings[:ca_server] = ""
+      options = {}
+      configurer.run(options)
+      expect(options[:report].ca_server).to be_nil
+    end
+  end
+
   describe "when selecting an environment" do
     include PuppetSpec::Settings
 

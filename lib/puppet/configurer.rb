@@ -304,6 +304,8 @@ class Puppet::Configurer
     # exceptions.
     options[:report] ||= Puppet::Transaction::Report.new(nil, @environment, @transaction_uuid, @job_id, options[:start_time] || Time.now)
     report = options[:report]
+    ca = Puppet[:ca_server]
+    report.ca_server = ca unless ca.nil? || ca.empty?
     init_storage
 
     Puppet::Util::Log.newdestination(report)
